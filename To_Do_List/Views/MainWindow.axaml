@@ -1,0 +1,49 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:To_Do_List.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="To_Do_List.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        xmlns:models="using:To_Do_List.Models"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="To_Do_List"  Width="400" Height="200" >
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <StackPanel Margin="12" Spacing="8">
+
+        <TextBlock Text="Название задачи"/>
+
+        
+        <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
+            <TextBox Grid.Column="0" Text="{Binding Text}" PlaceholderText="Введите задачу..."/>
+            <Button Grid.Column="1" Content="Add" Command="{Binding AddCommand}"/>
+        </Grid>
+        <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
+            <ComboBox Grid.Column="0"
+                      ItemsSource="{Binding Items}"
+                      SelectedItem="{Binding SelectedItem}"
+                      HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="models:ToDoItem">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <CheckBox IsChecked="{Binding IsDone, Mode=TwoWay}"/>
+                            <TextBlock Text="{Binding TackName}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+           
+            <Button Grid.Column="1" Content="Remove" Command="{Binding RemoveCommand}"/>
+        </Grid>
+
+    </StackPanel>
+
+</Window>
